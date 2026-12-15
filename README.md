@@ -7,6 +7,9 @@ Flashcard-app til at øve kinesiske tegn (HSK 1) med pinyin og dansk betydning.
 - Udtale via browserens talesyntese
 - Egne kort, backup/gendan
 - Synk af fremskridt til en privat GitHub Gist (virker på GitHub Pages)
+- QR-kode til at forbinde en ny enhed uden at indtaste token igen
+
+`qrcode.js` er [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) af Kazuhiko Arase.
 
 ## Kør
 

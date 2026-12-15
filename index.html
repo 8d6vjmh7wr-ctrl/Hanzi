@@ -112,6 +112,12 @@ form button{background:var(--red);color:#fff}
         <p>Synkronisér fremskridt og egne kort med en privat Gist på din GitHub-konto. Så har du dem på alle enheder, og de går ikke tabt.</p>
         <div class="tools"><input id="tok" type="password" autocomplete="off" placeholder="GitHub-token (kun gist-adgang)"><button class="ghost" id="ghGo">Forbind</button><button class="ghost" id="ghSync">Synk nu</button><button class="ghost" id="ghOff">Glem token</button></div>
         <p class="note" id="ghSt">Ikke forbundet.</p>
+        <div class="tools" id="qrRow" hidden><button class="ghost" id="ghQR">Forbind en anden enhed</button></div>
+        <div id="qrBox" hidden style="text-align:center">
+          <p>Scan koden med kameraet på din anden enhed. Så bliver den forbundet med det samme.</p>
+          <div id="qr" style="display:inline-block;background:#fff;padding:8px;border-radius:12px;line-height:0"></div>
+          <p class="note">Vis ikke koden til andre. Den giver adgang til dine Gists.</p>
+        </div>
       </div>
       <p>Kopier din backup og gem den et sikkert sted, eller indsæt en backup for at hente dine data ind.</p>
       <div class="tools"><button class="ghost" id="exp">Kopiér backup</button><button class="ghost" id="imp">Indlæs backup</button></div>
@@ -120,6 +126,7 @@ form button{background:var(--red);color:#fff}
     </div>
   </section>
 </main>
+<script src="qrcode.js"></script>
 <script>
 {
 const BASE=[
@@ -247,10 +254,23 @@ async function findGist(){for(let p=1;p<=5;p++){const l=await call("/gists?per_p
 async function pull(){const g=await call("/gists/"+gh.id);const f=g.files[FILE];let c=f.content;if(f.truncated)c=await (await fetch(f.raw_url)).text();return JSON.parse(c)}
 async function push(){if(!gh.tok)return;try{ghSt("Gemmer …");const body=JSON.stringify({files:{[FILE]:{content:dump()}}});if(gh.id)await call("/gists/"+gh.id,{method:"PATCH",body});else{const g=await call("/gists",{method:"POST",body:JSON.stringify({description:"Hanzi flashcards – fremskridt",public:false,files:{[FILE]:{content:dump()}}})});gh.id=g.id;save("hz-gh",gh)}ghSt("Gemt på GitHub "+new Date().toLocaleTimeString("da-DK"))}catch(e){ghSt("Kunne ikke gemme på GitHub ("+e.message+"). Prøver igen ved næste kort.")}}
 async function sync(){if(!gh.tok)return;try{ghSt("Synkroniserer …");if(!gh.id){gh.id=await findGist();save("hz-gh",gh)}if(gh.id){const r=await pull();if((r.updated||0)>load("hz-upd",0)){apply(r);ghSt("Hentet fra GitHub "+new Date().toLocaleTimeString("da-DK"));return}}await push()}catch(e){ghSt((e.message==="401"||e.message==="403")?"Token afvist. Tjek at den har gist-adgang.":"Synk fejlede ("+e.message+").")}}
-if(canGH){$("gh").hidden=false;if(gh.tok){ghSt("Forbundet.");sync()}}
-$("ghGo").onclick=()=>{const t=$("tok").value.trim();if(!t)return;gh={tok:t};save("hz-gh",gh);$("tok").value="";sync()};
+/* QR-forbindelse: linket bærer tokenet i #connect=…, som aldrig sendes til serveren */
+const tokOf=s=>{const m=String(s).match(/[#&]connect=([^&\s]+)/);return (m?decodeURIComponent(m[1]):String(s)).trim()};
+function qrUi(){$("qrRow").hidden=!gh.tok;if(!gh.tok)hideQR()}
+function hideQR(){$("qrBox").hidden=true;$("qr").innerHTML="";$("ghQR").textContent="Forbind en anden enhed"}
+$("ghQR").onclick=()=>{
+  if(!$("qrBox").hidden)return hideQR();
+  const q=qrcode(0,"M");q.addData(location.origin+location.pathname+"#connect="+encodeURIComponent(gh.tok));q.make();
+  $("qr").innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true});
+  const svg=$("qr").querySelector("svg");svg.style.width="min(260px,70vw)";svg.style.height="auto";
+  $("qrBox").hidden=false;$("ghQR").textContent="Skjul koden";
+};
+const linked=tokOf(location.hash.includes("connect=")?location.hash:"");
+if(linked){gh={tok:linked};save("hz-gh",gh);history.replaceState(null,"",location.pathname+location.search)}
+if(canGH){$("gh").hidden=false;qrUi();if(gh.tok){ghSt("Forbundet.");sync()}if(linked){view(true);$("gh").scrollIntoView()}}
+$("ghGo").onclick=()=>{const t=tokOf($("tok").value);if(!t)return;gh={tok:t};save("hz-gh",gh);$("tok").value="";qrUi();sync()};
 $("ghSync").onclick=sync;
-$("ghOff").onclick=()=>{gh={};save("hz-gh",gh);ghSt("Token glemt på denne enhed. Dine data ligger stadig i din Gist.")};
+$("ghOff").onclick=()=>{gh={};save("hz-gh",gh);qrUi();ghSt("Token glemt på denne enhed. Dine data ligger stadig i din Gist.")};
 cats();cur=pick();render();
 }
 </script>
