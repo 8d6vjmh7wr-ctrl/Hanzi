@@ -106,7 +106,7 @@ form button{background:var(--red);color:#fff}
         <button class="ghost" id="reset">Nulstil fremskridt</button>
       </div>
       <div class="list" id="list"></div>
-      <p class="note">Ordene er HSK 1-gloser.</p>
+      <p class="note">Ordene er HSK 1-gloser plus ordene fra historien om Wang Nüshi.</p>
       <h2 style="margin-top:24px">Gem og flyt dine data</h2>
       <div id="gh" hidden>
         <p>Synkronisér fremskridt og egne kort med en privat Gist på din GitHub-konto. Så har du dem på alle enheder, og de går ikke tabt.</p>
@@ -137,9 +137,10 @@ const BASE=[
 ["地方","中国","Zhōngguó","Kina"],["地方","家","jiā","hjem, familie"],["地方","学校","xuéxiào","skole"],["地方","商店","shāngdiàn","butik"],["地方","饭馆","fànguǎn","restaurant"],["地方","医院","yīyuàn","hospital"],["地方","上","shàng","op, oven på"],["地方","下","xià","ned, under"],["地方","里","lǐ","inde i"],
 ["时间","今天","jīntiān","i dag"],["时间","明天","míngtiān","i morgen"],["时间","昨天","zuótiān","i går"],["时间","年","nián","år"],["时间","月","yuè","måned, måne"],["时间","日","rì","dag, sol"],["时间","星期","xīngqī","uge"],["时间","现在","xiànzài","nu"],["时间","点","diǎn","klokken (time)"],["时间","分钟","fēnzhōng","minut"],
 ["形容词","大","dà","stor"],["形容词","小","xiǎo","lille"],["形容词","好","hǎo","god"],["形容词","多","duō","mange"],["形容词","少","shǎo","få"],["形容词","热","rè","varm"],["形容词","冷","lěng","kold"],["形容词","高兴","gāoxìng","glad"],["形容词","漂亮","piàoliang","smuk"],
-["其他","不","bù","ikke"],["其他","很","hěn","meget"],["其他","吗","ma","spørgepartikel"],["其他","什么","shénme","hvad"],["其他","谁","shéi","hvem"],["其他","哪儿","nǎr","hvor"],["其他","谢谢","xièxie","tak"],["其他","再见","zàijiàn","farvel"],["其他","对不起","duìbuqǐ","undskyld"],["其他","你好","nǐ hǎo","hej, goddag"],["其他","天气","tiānqì","vejr"],["其他","下雨","xià yǔ","at regne"]
+["其他","不","bù","ikke"],["其他","很","hěn","meget"],["其他","吗","ma","spørgepartikel"],["其他","什么","shénme","hvad"],["其他","谁","shéi","hvem"],["其他","哪儿","nǎr","hvor"],["其他","谢谢","xièxie","tak"],["其他","再见","zàijiàn","farvel"],["其他","对不起","duìbuqǐ","undskyld"],["其他","你好","nǐ hǎo","hej, goddag"],["其他","天气","tiānqì","vejr"],["其他","下雨","xià yǔ","at regne"],
+["王女士","约好","yuē hǎo","aftalt, aftale (at mødes)"],["王女士","安静","ānjìng","stille, rolig"],["王女士","星期六","xīngqīliù","lørdag"],["王女士","晚上","wǎnshang","aften"],["王女士","小饭馆","xiǎo fànguǎn","lille restaurant"],["王女士","见面","jiànmiàn","at mødes"],["王女士","点","diǎn","at bestille (mad)","点|diǎn|bestille"],["王女士","一碗面","yì wǎn miàn","en skål nudler"],["王女士","饺子","jiǎozi","dumplings"],["王女士","好吃","hǎochī","lækker (om mad)"],["王女士","可是","kěshì","men"],["王女士","有点","yǒudiǎn","lidt, en smule"],["王女士","咸","xián","salt (om smag)"],["王女士","甜","tián","sød"],["王女士","以后","yǐhòu","efter, bagefter"],["王女士","公园","gōngyuán","park"],["王女士","散步","sànbù","at gå en tur"],["王女士","人不多","rén bù duō","ikke mange mennesker"],["王女士","开心","kāixīn","glad, sjov"]
 ];
-const CATN={"数字":"Tal","人":"Personer","动词":"Verber","东西":"Ting","地方":"Steder","时间":"Tid","形容词":"Adjektiver","其他":"Andet","自己":"Egne kort"};
+const CATN={"数字":"Tal","人":"Personer","动词":"Verber","东西":"Ting","地方":"Steder","时间":"Tid","形容词":"Adjektiver","其他":"Andet","王女士":"Historie: Wang Nüshi","自己":"Egne kort"};
 const IV=[0,1,3,7,14,30]; // dage pr. kasse
 const DAY=864e5;
 const $=id=>document.getElementById(id);
@@ -151,7 +152,7 @@ let custom=load("hz-custom",[]);
 let prog=load("hz-prog",{});
 let opts=load("hz-opts",{cat:"alle",dir:"h"});
 let cur=null,session=0,ended=false,tally=[0,0,0,0];
-const all=()=>[...BASE.map(([c,h,p,m])=>({id:h+"|"+p,c,h,p,m})),...custom.map(x=>({...x,c:"自己",own:1}))];
+const all=()=>[...BASE.map(([c,h,p,m,id])=>({id:id||h+"|"+p,c,h,p,m})),...custom.map(x=>({...x,c:"自己",own:1}))];
 const st=id=>prog[id]||{b:0,due:0};
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
 function pool(){const a=all();return opts.cat==="alle"?a:a.filter(x=>x.c===opts.cat)}
