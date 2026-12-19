@@ -43,6 +43,9 @@ select{min-height:44px;border-radius:12px;border:0;padding:0 12px;background:#ff
 .mean{font-size:20px;margin-top:4px}
 .hint{color:var(--mute);font-size:14px;margin-top:18px}
 .say{background:var(--soft);color:var(--ink);margin-top:14px}
+.ex{margin:14px auto 0;padding:10px 14px;border-radius:12px;background:var(--soft);max-width:480px;cursor:pointer}
+.ex .zh{font:500 22px/1.4 "Noto Serif SC",serif}.ex .zh b{color:var(--red);font-weight:700}
+.ex .ep{color:var(--mute);font-size:15px}.ex .ed{font-size:15px}
 .rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(640px,100%);margin-top:16px}
 .rate button{min-height:60px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
 .rate small{font-size:12px;opacity:.85;font-weight:400}
@@ -141,6 +144,132 @@ const BASE=[
 ["王女士","约好","yuē hǎo","aftalt, aftale (at mødes)"],["王女士","安静","ānjìng","stille, rolig"],["王女士","星期六","xīngqīliù","lørdag"],["王女士","晚上","wǎnshang","aften"],["王女士","小饭馆","xiǎo fànguǎn","lille restaurant"],["王女士","见面","jiànmiàn","at mødes"],["王女士","点","diǎn","at bestille (mad)","点|diǎn|bestille"],["王女士","一碗面","yì wǎn miàn","en skål nudler"],["王女士","饺子","jiǎozi","dumplings"],["王女士","好吃","hǎochī","lækker (om mad)"],["王女士","可是","kěshì","men"],["王女士","有点","yǒudiǎn","lidt, en smule"],["王女士","咸","xián","salt (om smag)"],["王女士","甜","tián","sød"],["王女士","以后","yǐhòu","efter, bagefter"],["王女士","公园","gōngyuán","park"],["王女士","散步","sànbù","at gå en tur"],["王女士","人不多","rén bù duō","ikke mange mennesker"],["王女士","开心","kāixīn","glad, sjov"],
 ["王女士","星期天","xīngqītiān","søndag"],["王女士","回家的路上","huí jiā de lùshang","på vej hjem"],["王女士","打电话","dǎ diànhuà","at ringe (i telefon)"],["王女士","问","wèn","at spørge"],["王女士","我想吃","wǒ xiǎng chī","jeg vil gerne spise"],["王女士","回到","huídào","at vende tilbage til"],["王女士","父母","fùmǔ","forældre"],["王女士","已经","yǐjīng","allerede"],["王女士","做好了","zuò hǎo le","færdiglavet"]
 ];
+const EX={"一|yī":["我有一个朋友。","Wǒ yǒu yí ge péngyou.","Jeg har en ven."],
+"二|èr":["今天是十二月二十号。","Jīntiān shì shí'èr yuè èrshí hào.","I dag er det den 20. december."],
+"三|sān":["我有三本书。","Wǒ yǒu sān běn shū.","Jeg har tre bøger."],
+"四|sì":["我家有四个人。","Wǒ jiā yǒu sì ge rén.","Vi er fire i min familie."],
+"五|wǔ":["我五点回家。","Wǒ wǔ diǎn huí jiā.","Jeg tager hjem klokken fem."],
+"六|liù":["他六岁。","Tā liù suì.","Han er seks år."],
+"七|qī":["一个星期有七天。","Yí ge xīngqī yǒu qī tiān.","En uge har syv dage."],
+"八|bā":["我八点去学校。","Wǒ bā diǎn qù xuéxiào.","Jeg tager i skole klokken otte."],
+"九|jiǔ":["我女儿九岁。","Wǒ nǚ'ér jiǔ suì.","Min datter er ni år."],
+"十|shí":["这个十块钱。","Zhège shí kuài qián.","Den her koster ti kuai."],
+"百|bǎi":["这本书一百块钱。","Zhè běn shū yìbǎi kuài qián.","Denne bog koster hundrede kuai."],
+"我|wǒ":["我是学生。","Wǒ shì xuésheng.","Jeg er studerende."],
+"你|nǐ":["你好吗？","Nǐ hǎo ma?","Hvordan har du det?"],
+"他|tā":["他是我爸爸。","Tā shì wǒ bàba.","Han er min far."],
+"她|tā":["她是老师。","Tā shì lǎoshī.","Hun er lærer."],
+"们|men":["我们是朋友。","Wǒmen shì péngyou.","Vi er venner."],
+"人|rén":["他是中国人。","Tā shì Zhōngguó rén.","Han er kineser."],
+"爸爸|bàba":["我爸爸是医生。","Wǒ bàba shì yīshēng.","Min far er læge."],
+"妈妈|māma":["妈妈在家。","Māma zài jiā.","Mor er hjemme."],
+"儿子|érzi":["我儿子喜欢狗。","Wǒ érzi xǐhuan gǒu.","Min søn kan lide hunde."],
+"女儿|nǚ'ér":["她女儿很漂亮。","Tā nǚ'ér hěn piàoliang.","Hendes datter er meget smuk."],
+"朋友|péngyou":["他是我的好朋友。","Tā shì wǒ de hǎo péngyou.","Han er min gode ven."],
+"老师|lǎoshī":["我们的老师是中国人。","Wǒmen de lǎoshī shì Zhōngguó rén.","Vores lærer er kineser."],
+"学生|xuésheng":["他是好学生。","Tā shì hǎo xuésheng.","Han er en god elev."],
+"医生|yīshēng":["她是医院的医生。","Tā shì yīyuàn de yīshēng.","Hun er læge på hospitalet."],
+"是|shì":["我是丹麦人。","Wǒ shì Dānmài rén.","Jeg er dansker."],
+"有|yǒu":["我有一只猫。","Wǒ yǒu yì zhī māo.","Jeg har en kat."],
+"吃|chī":["我想吃米饭。","Wǒ xiǎng chī mǐfàn.","Jeg vil gerne spise ris."],
+"喝|hē":["你喝茶吗？","Nǐ hē chá ma?","Drikker du te?"],
+"看|kàn":["我在看书。","Wǒ zài kàn shū.","Jeg sidder og læser en bog."],
+"听|tīng":["我喜欢听中文。","Wǒ xǐhuan tīng Zhōngwén.","Jeg kan lide at lytte til kinesisk."],
+"说|shuō":["你会说中文吗？","Nǐ huì shuō Zhōngwén ma?","Kan du tale kinesisk?"],
+"去|qù":["我明天去中国。","Wǒ míngtiān qù Zhōngguó.","Jeg tager til Kina i morgen."],
+"来|lái":["你什么时候来？","Nǐ shénme shíhou lái?","Hvornår kommer du?"],
+"买|mǎi":["我去商店买水果。","Wǒ qù shāngdiàn mǎi shuǐguǒ.","Jeg går i butikken og køber frugt."],
+"做|zuò":["你在做什么？","Nǐ zài zuò shénme?","Hvad laver du?"],
+"爱|ài":["我爱我的家。","Wǒ ài wǒ de jiā.","Jeg elsker min familie."],
+"喜欢|xǐhuan":["我喜欢喝茶。","Wǒ xǐhuan hē chá.","Jeg kan lide at drikke te."],
+"想|xiǎng":["我想去中国。","Wǒ xiǎng qù Zhōngguó.","Jeg vil gerne til Kina."],
+"会|huì":["我会开车。","Wǒ huì kāi chē.","Jeg kan køre bil."],
+"睡觉|shuìjiào":["我十一点睡觉。","Wǒ shíyī diǎn shuìjiào.","Jeg går i seng klokken elleve."],
+"开|kāi":["爸爸开车去工作。","Bàba kāi chē qù gōngzuò.","Far kører på arbejde."],
+"坐|zuò":["我坐飞机去中国。","Wǒ zuò fēijī qù Zhōngguó.","Jeg flyver til Kina."],
+"学习|xuéxí":["我在学习中文。","Wǒ zài xuéxí Zhōngwén.","Jeg er ved at lære kinesisk."],
+"工作|gōngzuò":["妈妈在医院工作。","Māma zài yīyuàn gōngzuò.","Mor arbejder på hospitalet."],
+"水|shuǐ":["我想喝水。","Wǒ xiǎng hē shuǐ.","Jeg vil gerne have noget vand."],
+"茶|chá":["这个茶很好喝。","Zhège chá hěn hǎohē.","Den her te smager godt."],
+"米饭|mǐfàn":["我们吃米饭吧。","Wǒmen chī mǐfàn ba.","Lad os spise ris."],
+"菜|cài":["中国菜很好吃。","Zhōngguó cài hěn hǎochī.","Kinesisk mad smager godt."],
+"水果|shuǐguǒ":["我每天吃水果。","Wǒ měitiān chī shuǐguǒ.","Jeg spiser frugt hver dag."],
+"书|shū":["这是我的书。","Zhè shì wǒ de shū.","Det er min bog."],
+"钱|qián":["这个多少钱？","Zhège duōshao qián?","Hvad koster den her?"],
+"车|chē":["他的车很大。","Tā de chē hěn dà.","Hans bil er meget stor."],
+"飞机|fēijī":["我坐飞机去北京。","Wǒ zuò fēijī qù Běijīng.","Jeg flyver til Beijing."],
+"电脑|diànnǎo":["我的电脑很小。","Wǒ de diànnǎo hěn xiǎo.","Min computer er meget lille."],
+"狗|gǒu":["我家有一只狗。","Wǒ jiā yǒu yì zhī gǒu.","Vi har en hund derhjemme."],
+"猫|māo":["猫在睡觉。","Māo zài shuìjiào.","Katten sover."],
+"衣服|yīfu":["我想买衣服。","Wǒ xiǎng mǎi yīfu.","Jeg vil gerne købe noget tøj."],
+"中国|Zhōngguó":["中国很大。","Zhōngguó hěn dà.","Kina er meget stort."],
+"家|jiā":["我在家。","Wǒ zài jiā.","Jeg er hjemme."],
+"学校|xuéxiào":["学校里有很多学生。","Xuéxiào li yǒu hěn duō xuésheng.","Der er mange elever på skolen."],
+"商店|shāngdiàn":["商店里人很多。","Shāngdiàn li rén hěn duō.","Der er mange mennesker i butikken."],
+"饭馆|fànguǎn":["我们去饭馆吃饭吧。","Wǒmen qù fànguǎn chī fàn ba.","Lad os gå på restaurant og spise."],
+"医院|yīyuàn":["他在医院。","Tā zài yīyuàn.","Han er på hospitalet."],
+"上|shàng":["书在桌子上。","Shū zài zhuōzi shang.","Bogen ligger på bordet."],
+"下|xià":["猫在桌子下面。","Māo zài zhuōzi xiàmiàn.","Katten er under bordet."],
+"里|lǐ":["猫在家里。","Māo zài jiā li.","Katten er inde i huset."],
+"今天|jīntiān":["今天很冷。","Jīntiān hěn lěng.","Det er meget koldt i dag."],
+"明天|míngtiān":["明天见！","Míngtiān jiàn!","Vi ses i morgen!"],
+"昨天|zuótiān":["昨天我去了商店。","Zuótiān wǒ qùle shāngdiàn.","I går var jeg i butikken."],
+"年|nián":["我学习中文一年了。","Wǒ xuéxí Zhōngwén yì nián le.","Jeg har lært kinesisk i et år."],
+"月|yuè":["我十二月去中国。","Wǒ shí'èr yuè qù Zhōngguó.","Jeg tager til Kina i december."],
+"日|rì":["今天是五月一日。","Jīntiān shì wǔ yuè yī rì.","I dag er det den 1. maj."],
+"星期|xīngqī":["下个星期我去北京。","Xià ge xīngqī wǒ qù Běijīng.","I næste uge tager jeg til Beijing."],
+"现在|xiànzài":["现在几点？","Xiànzài jǐ diǎn?","Hvad er klokken nu?"],
+"点|diǎn":["现在三点。","Xiànzài sān diǎn.","Klokken er tre nu."],
+"分钟|fēnzhōng":["请等五分钟。","Qǐng děng wǔ fēnzhōng.","Vent venligst fem minutter."],
+"大|dà":["这个苹果很大。","Zhège píngguǒ hěn dà.","Det her æble er meget stort."],
+"小|xiǎo":["我的猫很小。","Wǒ de māo hěn xiǎo.","Min kat er meget lille."],
+"好|hǎo":["今天天气很好。","Jīntiān tiānqì hěn hǎo.","Vejret er godt i dag."],
+"多|duō":["他有很多书。","Tā yǒu hěn duō shū.","Han har mange bøger."],
+"少|shǎo":["公园里人很少。","Gōngyuán li rén hěn shǎo.","Der er få mennesker i parken."],
+"热|rè":["今天很热。","Jīntiān hěn rè.","Det er meget varmt i dag."],
+"冷|lěng":["北京的冬天很冷。","Běijīng de dōngtiān hěn lěng.","Vinteren i Beijing er meget kold."],
+"高兴|gāoxìng":["认识你很高兴。","Rènshi nǐ hěn gāoxìng.","Godt at møde dig."],
+"漂亮|piàoliang":["这件衣服很漂亮。","Zhè jiàn yīfu hěn piàoliang.","Det her tøj er meget smukt."],
+"不|bù":["我不喝咖啡。","Wǒ bù hē kāfēi.","Jeg drikker ikke kaffe."],
+"很|hěn":["我很好。","Wǒ hěn hǎo.","Jeg har det godt."],
+"吗|ma":["你是老师吗？","Nǐ shì lǎoshī ma?","Er du lærer?"],
+"什么|shénme":["你叫什么名字？","Nǐ jiào shénme míngzi?","Hvad hedder du?"],
+"谁|shéi":["他是谁？","Tā shì shéi?","Hvem er han?"],
+"哪儿|nǎr":["你去哪儿？","Nǐ qù nǎr?","Hvor skal du hen?"],
+"谢谢|xièxie":["谢谢你的茶！","Xièxie nǐ de chá!","Tak for teen!"],
+"再见|zàijiàn":["老师，再见！","Lǎoshī, zàijiàn!","Farvel, lærer!"],
+"对不起|duìbuqǐ":["对不起，我来晚了。","Duìbuqǐ, wǒ lái wǎn le.","Undskyld, jeg kommer for sent."],
+"你好|nǐ hǎo":["你好！你是学生吗？","Nǐ hǎo! Nǐ shì xuésheng ma?","Hej! Er du studerende?"],
+"天气|tiānqì":["明天天气怎么样？","Míngtiān tiānqì zěnmeyàng?","Hvordan bliver vejret i morgen?"],
+"下雨|xià yǔ":["今天下雨了。","Jīntiān xià yǔ le.","Det regner i dag."],
+"约好|yuē hǎo":["我们约好星期六见面。","Wǒmen yuē hǎo xīngqīliù jiànmiàn.","Vi har aftalt at mødes på lørdag."],
+"安静|ānjìng":["公园里很安静。","Gōngyuán li hěn ānjìng.","Der er meget stille i parken."],
+"星期六|xīngqīliù":["星期六晚上，她们在一家小饭馆见面。","Xīngqīliù wǎnshang, tāmen zài yì jiā xiǎo fànguǎn jiànmiàn.","Lørdag aften mødtes de på en lille restaurant."],
+"晚上|wǎnshang":["我晚上看书。","Wǒ wǎnshang kàn shū.","Jeg læser om aftenen."],
+"小饭馆|xiǎo fànguǎn":["我喜欢这家小饭馆。","Wǒ xǐhuan zhè jiā xiǎo fànguǎn.","Jeg kan lide den her lille restaurant."],
+"见面|jiànmiàn":["我们明天见面吧。","Wǒmen míngtiān jiànmiàn ba.","Lad os mødes i morgen."],
+"点|diǎn|bestille":["王女士点了一碗面。","Wáng nǚshì diǎnle yì wǎn miàn.","Wang Nüshi bestilte en skål nudler."],
+"一碗面|yì wǎn miàn":["我想吃一碗面。","Wǒ xiǎng chī yì wǎn miàn.","Jeg vil gerne have en skål nudler."],
+"饺子|jiǎozi":["妈妈已经做好了饺子。","Māma yǐjīng zuò hǎo le jiǎozi.","Mor havde allerede lavet dumplings."],
+"好吃|hǎochī":["面很好吃。","Miàn hěn hǎochī.","Nudlerne smagte godt."],
+"可是|kěshì":["面很好吃，可是饺子有点咸。","Miàn hěn hǎochī, kěshì jiǎozi yǒudiǎn xián.","Nudlerne smagte godt, men dumplingsene var lidt salte."],
+"有点|yǒudiǎn":["今天有点冷。","Jīntiān yǒudiǎn lěng.","Det er lidt koldt i dag."],
+"咸|xián":["这个菜太咸了。","Zhège cài tài xián le.","Den her ret er for salt."],
+"甜|tián":["这个水果很甜。","Zhège shuǐguǒ hěn tián.","Den her frugt er meget sød."],
+"以后|yǐhòu":["吃完饭以后，她们去公园散步。","Chī wán fàn yǐhòu, tāmen qù gōngyuán sànbù.","Efter maden gik de en tur i parken."],
+"公园|gōngyuán":["我们去公园吧。","Wǒmen qù gōngyuán ba.","Lad os gå i parken."],
+"散步|sànbù":["我喜欢晚上散步。","Wǒ xǐhuan wǎnshang sànbù.","Jeg kan lide at gå en tur om aftenen."],
+"人不多|rén bù duō":["今天饭馆里人不多。","Jīntiān fànguǎn li rén bù duō.","Der er ikke mange mennesker på restauranten i dag."],
+"开心|kāixīn":["今天真开心！","Jīntiān zhēn kāixīn!","Det har været en rigtig dejlig dag!"],
+"星期天|xīngqītiān":["你星期天来吗？","Nǐ xīngqītiān lái ma?","Kommer du på søndag?"],
+"回家的路上|huí jiā de lùshang":["回家的路上，她给妈妈打电话。","Huí jiā de lùshang, tā gěi māma dǎ diànhuà.","På vej hjem ringede hun til sin mor."],
+"打电话|dǎ diànhuà":["我晚上给你打电话。","Wǒ wǎnshang gěi nǐ dǎ diànhuà.","Jeg ringer til dig i aften."],
+"问|wèn":["妈妈问：“你星期天来吗？”","Māma wèn: “Nǐ xīngqītiān lái ma?”","Mor spurgte: “Kommer du på søndag?”"],
+"我想吃|wǒ xiǎng chī":["我想吃你做的饺子。","Wǒ xiǎng chī nǐ zuò de jiǎozi.","Jeg vil gerne spise de dumplings, du laver."],
+"回到|huídào":["星期天，王女士回到父母家。","Xīngqītiān, Wáng nǚshì huídào fùmǔ jiā.","Søndag tog Wang Nüshi hjem til sine forældre."],
+"父母|fùmǔ":["我父母住在丹麦。","Wǒ fùmǔ zhù zài Dānmài.","Mine forældre bor i Danmark."],
+"已经|yǐjīng":["我已经吃饭了。","Wǒ yǐjīng chī fàn le.","Jeg har allerede spist."],
+"做好了|zuò hǎo le":["饭做好了！","Fàn zuò hǎo le!","Maden er klar!"]};
 const CATN={"数字":"Tal","人":"Personer","动词":"Verber","东西":"Ting","地方":"Steder","时间":"Tid","形容词":"Adjektiver","其他":"Andet","王女士":"Historie: Wang Nüshi","自己":"Egne kort"};
 const IV=[0,1,3,7,14,30]; // dage pr. kasse
 const DAY=864e5;
@@ -189,8 +318,9 @@ function render(){
   }
   const p=st(cur.id),big=cur.h.length>2?" sm":"";
   const front=opts.dir==="h"?`<div class="han${big}">${esc(cur.h)}</div>`:`<div class="prompt">${esc(cur.m)}</div>`;
+  const ex=EX[cur.id],exh=ex?`<div class="ex" id="ex" title="Tryk for at høre sætningen"><div class="zh">${esc(ex[0]).split(esc(cur.h)).join(`<b>${esc(cur.h)}</b>`)}</div><div class="ep">${esc(ex[1])}</div><div class="ed">${esc(ex[2])}</div></div>`:"";
   const back=opts.dir==="h"?`<div class="py">${esc(cur.p)}</div><div class="mean">${esc(cur.m)}</div>`:`<div class="han${big}">${esc(cur.h)}</div><div class="py">${esc(cur.p)}</div>`;
-  s.innerHTML=`<div class="card" id="card" tabindex="0" role="button" aria-label="Vend kort"><span class="tag">${esc(CATN[cur.c]||cur.c)}</span>${dots(p.b)}${front}<div class="back">${back}<button class="say" id="say">Hør udtale</button></div><div class="hint" id="hint">Tryk eller mellemrum for at vende</div></div>
+  s.innerHTML=`<div class="card" id="card" tabindex="0" role="button" aria-label="Vend kort"><span class="tag">${esc(CATN[cur.c]||cur.c)}</span>${dots(p.b)}${front}<div class="back">${back}${exh}<button class="say" id="say">Hør udtale</button></div><div class="hint" id="hint">Tryk eller mellemrum for at vende</div></div>
   <button class="flipbtn" id="flip">Vis svar</button>
   <div class="rate" id="rate" hidden>
     <button class="r0" data-r="0">Igen<small>1 · i dag</small></button>
@@ -200,7 +330,8 @@ function render(){
   </div>
   <button class="stop" id="stop">Nu er jeg færdig</button>`;
   $("stop").onclick=()=>{ended=true;render()};
-  $("card").onclick=e=>{if(e.target.id!=="say")flip()};
+  $("card").onclick=e=>{if(e.target.id!=="say"&&!e.target.closest("#ex"))flip()};
+  if($("ex"))$("ex").onclick=e=>{e.stopPropagation();speak(EX[cur.id][0])};
   $("flip").onclick=flip;
   $("say").onclick=e=>{e.stopPropagation();speak(cur.h)};
   s.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>rate(+b.dataset.r));
