@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--red:light-dark(#c8231c,#8e1712);--redk:light-dark(#a01a14,#6e0f0b);--card:light-dark(#ffffff,#1b1716);--ink:light-dark(#1a1312,#f4ece8);--mute:light-dark(#6b5d5a,#b3a49f);--line:light-dark(#eadfdc,#3a302e);--gold:#f2b632;--soft:light-dark(#faf4f2,#231d1c)}
+:root{color-scheme:light dark;--red:light-dark(#c8231c,#8e1712);--redk:light-dark(#a01a14,#6e0f0b);--card:light-dark(#ffffff,#1b1716);--ink:light-dark(#1a1312,#f4ece8);--mute:light-dark(#6b5d5a,#b3a49f);--line:light-dark(#eadfdc,#3a302e);--gold:#f2b632;--accent:light-dark(#c8231c,#ff8f85);--soft:light-dark(#faf4f2,#231d1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--red);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
@@ -39,12 +39,12 @@ select{min-height:44px;border-radius:12px;border:0;padding:0 12px;background:#ff
 .prompt{font:600 clamp(28px,6vw,44px)/1.15 "Inter Tight",sans-serif}
 .back{margin-top:14px;display:none}
 .card.flip .back{display:block}
-.py{font:600 clamp(26px,5vw,36px)/1.2 "Inter Tight",sans-serif;color:var(--red)}
+.py{font:600 clamp(26px,5vw,36px)/1.2 "Inter Tight",sans-serif;color:var(--accent)}
 .mean{font-size:20px;margin-top:4px}
 .hint{color:var(--mute);font-size:14px;margin-top:18px}
 .say{background:var(--soft);color:var(--ink);margin-top:14px}
 .ex{margin:14px auto 0;padding:10px 14px;border-radius:12px;background:var(--soft);max-width:480px;cursor:pointer}
-.ex .zh{font:500 22px/1.4 "Noto Serif SC",serif}.ex .zh b{color:var(--red);font-weight:700}
+.ex .zh{font:500 22px/1.4 "Noto Serif SC",serif}.ex .zh b{color:var(--accent);font-weight:700}
 .ex .ep{color:var(--mute);font-size:15px}.ex .ed{font-size:15px}
 .rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(640px,100%);margin-top:16px}
 .rate button{min-height:60px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
@@ -65,7 +65,7 @@ form button{background:var(--red);color:#fff}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .it{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;position:relative;background:var(--soft)}
 .it .h{font:500 40px/1.2 "Noto Serif SC",serif}
-.it .p{color:var(--red);font-weight:600}
+.it .p{color:var(--accent);font-weight:600}
 .it .m{font-size:14px;color:var(--mute)}
 .it .lvl{position:static;justify-content:center;margin-top:6px}
 .it .del{position:absolute;top:4px;right:4px;min-height:32px;padding:0 8px;background:transparent;color:var(--mute);font-size:18px}
